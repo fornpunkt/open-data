@@ -15,6 +15,10 @@ The data model used by this repository is based on DCAT 3.0 and VoiD, with a sma
  - [IANA Media Types](https://www.iana.org/assignments/media-types/media-types.xhtml)
  - [Schema.org](https://schema.org/) (`https://schema.org/WebAPI` / `https://schema.org/DataDownload`)
 
+## Skill
+
+`static/SKILL.md` is the service documentation as a skill for AI assistants, published at <https://fornpunkt.se/data/SKILL.md>. It is maintained by hand, so update it when you change the documentation in `static/data.ttl`.
+
 ## Development
 
 Prerequisites: Git, Snowman, any backend supporting the SPARQL protocol
