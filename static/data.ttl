@@ -345,14 +345,14 @@
 :fornpunkt-registrering a dcat:Distribution ;
   dct:type <http://schema.org/WebAPI> ;
   dct:title "FornPunkt registrerings API"@sv ;
-  dct:description "API för att registrera lämningar och annoteringar i FornPunkt."@sv ;
+  dct:description "API för att registrera lämningar i FornPunkt."@sv ;
   schema:subjectOf [
     a cnt:ContentAsText ;
-    cnt:chars """<p>Med FornPunkts registrerings API kan du registrera nya lämningar i FornPunkt och koppla annoteringar till lämningar i Kulturmiljöregistret (KMR). Det är än inte möjligt att redigera eller radera existerande information med tjänsten.</p>
+    cnt:chars """<p>Med FornPunkts registrerings API kan du registrera nya lämningar i FornPunkt. Det är än inte möjligt att redigera eller radera existerande information med tjänsten.</p>
 
 <h2>Åtkomst</h2>
 
-<p>Alla anrop kräver en åtkomstnyckel med skrivrättigheter, som anges i <code>Authorization</code>-headern. För att registrera annoteringar måste nyckeln dessutom tillhöra ett konto med administratörsbehörighet. Dina åtkomstnycklar hittar du under <a href="https://fornpunkt.se/installningar">inställningar</a>. Saknar du en nyckel med skrivrättigheter kan du skicka en e-post till <a href="mailto:hej@fornpunkt.se">hej@fornpunkt.se</a>.</p>
+<p>Alla anrop kräver en åtkomstnyckel med skrivrättigheter, som anges i <code>Authorization</code>-headern. Dina åtkomstnycklar hittar du under <a href="https://fornpunkt.se/installningar">inställningar</a>. Saknar du en nyckel med skrivrättigheter kan du skicka en e-post till <a href="mailto:hej@fornpunkt.se">hej@fornpunkt.se</a>.</p>
 
 <p>Information som registreras tillgängliggörs under CC0.</p>
 
@@ -434,66 +434,6 @@
 
 <p>Observera att <code>observation_type</code> anges som <code>falt</code>, <code>fjarr</code> eller <code>maskin</code> i svaret, precis som i <a href="https://fornpunkt.se/data/fornpunkt-geojson-api/">GeoJSON-APIet</a>.</p>
 
-<h2>Registrera en annotering</h2>
-
-<p><code>POST https://fornpunkt.se/apis/create/v1/annotation</code></p>
-
-<p>En annotering kopplar en KMR-lämning till en extern resurs, till exempel en artikel eller en rapport. Till skillnad från lämningar skickas annoteringar som formulärdata, inte som JSON.</p>
-
-<div class="table-responsive">
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Fält</th>
-            <th>Obligatoriskt</th>
-            <th>Beskrivning</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>subject</code></td>
-            <td>Ja</td>
-            <td>KMR-lämningens UUID.</td>
-        </tr>
-        <tr>
-            <td><code>target</code></td>
-            <td>Ja</td>
-            <td>URL till resursen som lämningen ska kopplas till.</td>
-        </tr>
-        <tr>
-            <td><code>title</code></td>
-            <td>Ja</td>
-            <td>Resursens titel.</td>
-        </tr>
-        <tr>
-            <td><code>target_type</code></td>
-            <td>Ja</td>
-            <td>Typ av resurs: <code>Bok</code>, <code>Artikel</code>, <code>Databas</code>, <code>Fältinsamling</code>, <code>Rapport</code>, <code>Uppdrag</code> eller <code>Video</code>.</td>
-        </tr>
-        <tr>
-            <td><code>publisher</code></td>
-            <td>Nej</td>
-            <td>Resursens utgivare.</td>
-        </tr>
-        <tr>
-            <td><code>author_name_string</code></td>
-            <td>Nej</td>
-            <td>Namn på resursens upphovsperson.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
-
-<pre><code>curl -X POST https://fornpunkt.se/apis/create/v1/annotation \\
-  -H "Authorization: Token &lt;access_token&gt;" \\
-  --data-urlencode "subject=ca8d4036-5a16-4da6-80c9-8c0925b5b222" \\
-  --data-urlencode "target=https://libris.kb.se/8ndlxxsw6zsbr9g6#it" \\
-  --data-urlencode "title=Ett röse på ett röse?" \\
-  --data-urlencode "target_type=Artikel" \\
-  --data-urlencode "publisher=Fornvännen"</code></pre>
-
-<p>När annoteringen har registrerats svarar tjänsten med statuskod <code>201</code> och annoteringen som JSON-LD, där <code>@id</code> är annoteringens URI. Tjänsten kontrollerar inte om samma annotering redan finns, så ett upprepat anrop skapar en dubblett.</p>
-
 <h2>Felkoder</h2>
 
 <div class="table-responsive">
@@ -522,7 +462,7 @@
 </div>""" ;
   ] ;
   dct:accessRights <http://publications.europa.eu/resource/authority/access-right/RESTRICTED> ;
-  dcat:mediaType <https://www.iana.org/assignments/media-types/application/geo+json>, <https://www.iana.org/assignments/media-types/application/ld+json> ;
+  dcat:mediaType <https://www.iana.org/assignments/media-types/application/geo+json> ;
   dcat:landingPage <https://fornpunkt.se/data/fornpunkt-registrering/> ;
   dcat:accessURL <https://fornpunkt.se/data/fornpunkt-registrering/> ;
   dct:relation :fornpunkt-export-api, :fornpunkt-json-ld-api .
