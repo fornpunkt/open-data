@@ -78,7 +78,7 @@
   dct:description "API för att hämta FornPunkt data som JSON-LD."@sv ;
   schema:subjectOf [
     a cnt:ContentAsText ;
-    cnt:chars """<p>JSON-LD är FornPunkts mest detaljrika format som all FornPunkts offentliga data representeras i. JSON-LD kan hämtas ifrån alla FornPunkts resurs-URIer (taggar/lämningar/kommentarer/annoteringar/observationstyper).</p>
+    cnt:chars """<p>JSON-LD är FornPunkts mest detaljrika format som all FornPunkts offentliga data representeras i. JSON-LD kan hämtas ifrån alla FornPunkts resurs-URIer (taggar/lämningar/kommentarer/annoteringar/observationstyper/KMR-lämningstyper).</p>
 
 <h2>Per resurs</h2>
 
@@ -90,6 +90,7 @@
     <li><code>curl -H "Accept: application/ld+json" https://fornpunkt.se/raa/lamning/2bafe6b7-b1de-482f-906b-52c6efd98f1e#kommentarer-gRn6Vnd</code></li>
     <li><code>curl -H "Accept: application/ld+json" https://fornpunkt.se/raa/lamning/2bafe6b7-b1de-482f-906b-52c6efd98f1e</code></li>
     <li><code>curl -H "Accept: application/ld+json" https://fornpunkt.se/observationstyper</code></li>
+    <li><code>curl -H "Accept: application/ld+json" https://fornpunkt.se/raa/typer/kolningsanlaggning</code></li>
 </ul>
 
 <p>För snabbåtkomst i webbläsaren kan man också använda sig av format-prefixet <code>.jsonld</code> på resurs-URIn ifråga detta fungerar dock inte på URIer som använder URI-fragment:</p>
@@ -97,17 +98,65 @@
 <ul>
     <li><a href="https://fornpunkt.se/raa/lamning/2bafe6b7-b1de-482f-906b-52c6efd98f1e.jsonld" target="_blank">https://fornpunkt.se/raa/lamning/2bafe6b7-b1de-482f-906b-52c6efd98f1e.jsonld</a></li>
     <li><a href="https://fornpunkt.se/tagg/fossil-akermark.jsonld" target="_blank">https://fornpunkt.se/tagg/fossil-akermark.jsonld</a></li>
-</ul>""" ;
+    <li><a href="https://fornpunkt.se/raa/typer/kolningsanlaggning.jsonld" target="_blank">https://fornpunkt.se/raa/typer/kolningsanlaggning.jsonld</a></li>
+</ul>
+
+<h2>KMR-lämningstyper</h2>
+
+<p>Kulturmiljöregistrets lämningstyper representeras som <code>schema:DefinedTerm</code>. Egenskaper som saknar värde utelämnas.</p>
+
+<div class="table-responsive">
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Egenskap</th>
+            <th>Innehåll</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>schema:name</code></td>
+            <td>Lämningstypens namn.</td>
+        </tr>
+        <tr>
+            <td><code>schema:url</code></td>
+            <td>Länk till lämningstypen i FornPunkt.</td>
+        </tr>
+        <tr>
+            <td><code>schema:sameAs</code></td>
+            <td>Länk till Riksantikvarieämbetets definition av lämningstypen.</td>
+        </tr>
+        <tr>
+            <td><code>schema:description</code></td>
+            <td>Beskrivning av lämningstypen.</td>
+        </tr>
+        <tr>
+            <td><code>skos:note</code></td>
+            <td>Riksantikvarieämbetets kommentar till lämningstypen.</td>
+        </tr>
+        <tr>
+            <td><code>schema:additionalProperty</code></td>
+            <td>Riksantikvarieämbetets antikvariska bedömning, som en <code>schema:PropertyValue</code> med namnet "Skyddsbedömning".</td>
+        </tr>
+        <tr>
+            <td><code>schema:isRelatedTo</code></td>
+            <td>Länkar till relaterade taggar i FornPunkt.</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<p>Alla lämningstyper kan hämtas på en gång genom <a href="https://fornpunkt.se/data/fornpunkt-export-api/">export-APIet</a>.</p>""" ;
   ] ;
-  void:exampleResource <https://fornpunkt.se/lamning/PN2ooL9>, <https://fornpunkt.se/observationstyper>, <https://fornpunkt.se/tagg/stensattning> ;
+  void:exampleResource <https://fornpunkt.se/lamning/PN2ooL9>, <https://fornpunkt.se/observationstyper>, <https://fornpunkt.se/tagg/stensattning>, <https://fornpunkt.se/raa/typer/kolningsanlaggning> ;
   void:feature <http://www.w3.org/ns/formats/JSON-LD>;
-  void:vocabulary <https://fornpunkt.se/observationstyper>, <http://schema.org/>, <http://www.w3.org/2000/01/rdf-schema>, <http://www.w3.org/ns/oa>, <http://purl.org/dc/terms/>, <http://www.w3.org/ns/activitystreams> ;
-  void:uriRegexPattern "^https:\\/\\/fornpunkt\\.se\\/(lamning\\/(\\w|\\d)+($|#\\w+-\\d+$)|tagg\\/(\\w|\\d|_)+$|observationstyper$)" ;
+  void:vocabulary <https://fornpunkt.se/observationstyper>, <http://schema.org/>, <http://www.w3.org/2000/01/rdf-schema>, <http://www.w3.org/ns/oa>, <http://purl.org/dc/terms/>, <http://www.w3.org/ns/activitystreams>, <http://www.w3.org/2004/02/skos/core> ;
+  void:uriRegexPattern "^https:\\/\\/fornpunkt\\.se\\/(lamning\\/(\\w|\\d)+($|#\\w+-\\d+$)|tagg\\/(\\w|\\d|_)+$|raa\\/typer\\/(\\w|\\d|-)+$|observationstyper$)" ;
   dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
   dcat:mediaType <https://www.iana.org/assignments/media-types/application/ld+json> ;
   dcat:landingPage <https://fornpunkt.se/data/fornpunkt-json-ld-api/> ;
   dcat:accessURL <https://fornpunkt.se/data/fornpunkt-json-ld-api/> ;
-  dct:relation :fornpunkt-sparql, :fornpunkt-geojson-api .
+  dct:relation :fornpunkt-sparql, :fornpunkt-geojson-api, :fornpunkt-export-api .
 
 :fornpunkt-rss a dcat:Distribution ;
   dct:type <http://schema.org/WebAPI> ;
@@ -220,6 +269,12 @@
             <td><span class="badge rounded-pill text-bg-primary me-1">JSON-LD</span></td>
             <td><code>generic-annotations</code></td>
         </tr>
+        <tr>
+            <td>KMR-lämningstyp</td>
+            <td>global</td>
+            <td><span class="badge rounded-pill text-bg-primary me-1">JSON-LD</span></td>
+            <td><code>kmr-lamning-types</code></td>
+        </tr>
     </tbody>
 </table>
 </div>
@@ -245,6 +300,10 @@
 <p>Exportera generella annoteringar från 5001-10000 som JSON-LD:</p>
 
 <p><code>curl -H "Authorization: Token &lt;access_token&gt;" https://fornpunkt.se/apis/export/generic-annotations?page=2</code></p>
+
+<p>Exportera alla KMR-lämningstyper som JSON-LD:</p>
+
+<p><code>curl -H "Authorization: Token &lt;access_token&gt;" https://fornpunkt.se/apis/export/kmr-lamning-types</code></p>
 """ ;
   ] ;
   dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
@@ -332,17 +391,169 @@
 
 :fornpunkt-registrering a dcat:Distribution ;
   dct:type <http://schema.org/WebAPI> ;
-  dct:title "FornPunkt registrerings API (kommer snart)"@sv ;
-  dct:description "API för att registrera information i FornPunkt."@sv ;
+  dct:title "FornPunkt registrerings API"@sv ;
+  dct:description "API för att registrera lämningar och annoteringar i FornPunkt."@sv ;
   schema:subjectOf [
     a cnt:ContentAsText ;
-    cnt:chars """<p>Med FornPunkts registrerings API kan du registrera nya lämningar, taggar och kommentarer. Det är än inte möjligt att redigera existerande information med tjänsten.</p>
-    <p>Registrerings APIet testas fortfarande och du kan anmäla ditt intresse genom att skicka en e-post till <a href="mailto:hej@fornpunkt.se">hej@fornpunkt.se</a>.</p>""" ;
+    cnt:chars """<p>Med FornPunkts registrerings API kan du registrera nya lämningar i FornPunkt och koppla annoteringar till lämningar i Kulturmiljöregistret (KMR). Det är än inte möjligt att redigera eller radera existerande information med tjänsten.</p>
+
+<h2>Åtkomst</h2>
+
+<p>Alla anrop kräver en åtkomstnyckel med skrivrättigheter, som anges i <code>Authorization</code>-headern. För att registrera annoteringar måste nyckeln dessutom tillhöra ett konto med administratörsbehörighet. Dina åtkomstnycklar hittar du under <a href="https://fornpunkt.se/installningar">inställningar</a>. Saknar du en nyckel med skrivrättigheter kan du skicka en e-post till <a href="mailto:hej@fornpunkt.se">hej@fornpunkt.se</a>.</p>
+
+<p>Information som registreras tillgängliggörs under CC0.</p>
+
+<h2>Registrera en lämning</h2>
+
+<p><code>POST https://fornpunkt.se/apis/create/v1/lamning</code></p>
+
+<p>Skicka en GeoJSON <code>FeatureCollection</code> med exakt en <code>Feature</code>. Geometrin ska vara av typen <code>Point</code>, <code>LineString</code> eller <code>Polygon</code>, med koordinater i WGS 84 och longitud före latitud. Lämningen registreras på det konto som åtkomstnyckeln tillhör. Följande fält anges i <code>properties</code> och alla är obligatoriska:</p>
+
+<div class="table-responsive">
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Fält</th>
+            <th>Beskrivning</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>title</code></td>
+            <td>Lämningens titel.</td>
+        </tr>
+        <tr>
+            <td><code>description</code></td>
+            <td>Beskrivning av lämningen.</td>
+        </tr>
+        <tr>
+            <td><code>tags</code></td>
+            <td>En sträng med en eller flera kommaseparerade taggar. Taggar görs om till gemener och skapas om de inte redan finns. Avsluta med ett kommatecken om du bara anger en tagg och den innehåller mellanslag, till exempel <code>"fossil åkermark,"</code>, annars delas den upp i flera taggar.</td>
+        </tr>
+        <tr>
+            <td><code>observation_type</code></td>
+            <td><code>FO</code> (fältobservation), <code>RO</code> (fjärrobservation) eller <code>MO</code> (maskinobservation).</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<pre><code>curl -X POST https://fornpunkt.se/apis/create/v1/lamning \\
+  -H "Authorization: Token &lt;access_token&gt;" \\
+  -H "Content-Type: application/geo+json" \\
+  -d '{
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "title": "Stensättning vid åkerkant",
+          "description": "Rund stensättning, cirka 5 meter i diameter.",
+          "tags": "stensättning, grav",
+          "observation_type": "FO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [18.29, 57.64]
+        }
+      }
+    ]
+  }'</code></pre>
+
+<p>När lämningen har registrerats svarar tjänsten med statuskod <code>201</code> och lämningens GeoJSON som en JSON-kodad sträng. Svaret innehåller varken lämningens URI eller de fält som angavs i <code>properties</code>.</p>
+
+<h2>Registrera en annotering</h2>
+
+<p><code>POST https://fornpunkt.se/apis/create/v1/annotation</code></p>
+
+<p>En annotering kopplar en KMR-lämning till en extern resurs, till exempel en artikel eller en rapport. Till skillnad från lämningar skickas annoteringar som formulärdata, inte som JSON.</p>
+
+<div class="table-responsive">
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Fält</th>
+            <th>Obligatoriskt</th>
+            <th>Beskrivning</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>subject</code></td>
+            <td>Ja</td>
+            <td>KMR-lämningens UUID.</td>
+        </tr>
+        <tr>
+            <td><code>target</code></td>
+            <td>Ja</td>
+            <td>URL till resursen som lämningen ska kopplas till.</td>
+        </tr>
+        <tr>
+            <td><code>title</code></td>
+            <td>Ja</td>
+            <td>Resursens titel.</td>
+        </tr>
+        <tr>
+            <td><code>target_type</code></td>
+            <td>Ja</td>
+            <td>Typ av resurs: <code>Bok</code>, <code>Artikel</code>, <code>Databas</code>, <code>Fältinsamling</code>, <code>Rapport</code>, <code>Uppdrag</code> eller <code>Video</code>.</td>
+        </tr>
+        <tr>
+            <td><code>publisher</code></td>
+            <td>Nej</td>
+            <td>Resursens utgivare.</td>
+        </tr>
+        <tr>
+            <td><code>author_name_string</code></td>
+            <td>Nej</td>
+            <td>Namn på resursens upphovsperson.</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<pre><code>curl -X POST https://fornpunkt.se/apis/create/v1/annotation \\
+  -H "Authorization: Token &lt;access_token&gt;" \\
+  --data-urlencode "subject=ca8d4036-5a16-4da6-80c9-8c0925b5b222" \\
+  --data-urlencode "target=https://libris.kb.se/8ndlxxsw6zsbr9g6#it" \\
+  --data-urlencode "title=Ett röse på ett röse?" \\
+  --data-urlencode "target_type=Artikel" \\
+  --data-urlencode "publisher=Fornvännen"</code></pre>
+
+<p>När annoteringen har registrerats svarar tjänsten med statuskod <code>201</code> och annoteringen som JSON-LD, där <code>@id</code> är annoteringens URI. Tjänsten kontrollerar inte om samma annotering redan finns, så ett upprepat anrop skapar en dubblett.</p>
+
+<h2>Felkoder</h2>
+
+<div class="table-responsive">
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Statuskod</th>
+            <th>Betydelse</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>400</code></td>
+            <td>Ett obligatoriskt fält saknas eller har ett otillåtet värde. Svaret innehåller ett felmeddelande i klartext.</td>
+        </tr>
+        <tr>
+            <td><code>403</code></td>
+            <td>Åtkomstnyckeln saknas, är ogiltig eller har inte tillräcklig behörighet.</td>
+        </tr>
+        <tr>
+            <td><code>405</code></td>
+            <td>Anropet gjordes med en annan metod än <code>POST</code>.</td>
+        </tr>
+    </tbody>
+</table>
+</div>""" ;
   ] ;
   dct:accessRights <http://publications.europa.eu/resource/authority/access-right/RESTRICTED> ;
-  dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> ;
+  dcat:mediaType <https://www.iana.org/assignments/media-types/application/geo+json>, <https://www.iana.org/assignments/media-types/application/ld+json> ;
   dcat:landingPage <https://fornpunkt.se/data/fornpunkt-registrering/> ;
-  dcat:accessURL <https://fornpunkt.se/data/fornpunkt-registrering/> .
+  dcat:accessURL <https://fornpunkt.se/data/fornpunkt-registrering/> ;
+  dct:relation :fornpunkt-export-api, :fornpunkt-json-ld-api .
 
 :geonames-reconciliation a dcat:Distribution ;
   dct:type <http://schema.org/WebAPI> ;
