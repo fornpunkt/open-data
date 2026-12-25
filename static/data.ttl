@@ -279,7 +279,7 @@
 </table>
 </div>
 
-<p>JSON-LD är FornPunkts primära format, andra format tillgängligörs för att främja användning men innehåller inte nödvändigtvis samma mängd information. Om du vill exportera mer än 5000 poster så behöver du ange en <code>page</code> parameter i URLen. Pagineringsinformation återfinns alltid i svarets <code>Link</code> HTTP header.</p>
+<p>JSON-LD är FornPunkts primära format, andra format tillgängligörs för att främja användning men innehåller inte nödvändigtvis samma mängd information. Exporten av generella annoteringar är uppdelad i sidor om 1000 poster. Ange en <code>page</code> parameter i URLen för att hämta fler än de första 1000, pagineringsinformation återfinns i svarets <code>Link</code> HTTP header. Övriga exporter innehåller alltid alla poster.</p>
 
 <h2>Exempel</h2>
 
@@ -287,7 +287,7 @@
 
 <p>Exportera alla lämningar som TSV:</p>
 
-<p><code>curl -H "Authorization: Token &lt;access_token&gt;" https://fornpunkt.se/apis/export/lamnings&scope=all&format=tsv</code></p>
+<p><code>curl -H "Authorization: Token &lt;access_token&gt;" https://fornpunkt.se/apis/export/lamnings?scope=all&format=tsv</code></p>
 
 <p>Exportera kontoinformation för den aktuella användaren som JSON-LD:</p>
 
@@ -295,9 +295,9 @@
 
 <p>Exportera alla kommentarer som JSON-LD:</p>
 
-<p><code>curl -H "Authorization: Token &lt;access_token&gt;" https://fornpunkt.se/apis/export/comments&scope=all</code></p>
+<p><code>curl -H "Authorization: Token &lt;access_token&gt;" https://fornpunkt.se/apis/export/comments?scope=all</code></p>
 
-<p>Exportera generella annoteringar från 5001-10000 som JSON-LD:</p>
+<p>Exportera generella annoteringar 1001-2000 som JSON-LD:</p>
 
 <p><code>curl -H "Authorization: Token &lt;access_token&gt;" https://fornpunkt.se/apis/export/generic-annotations?page=2</code></p>
 
@@ -460,7 +460,26 @@
     ]
   }'</code></pre>
 
-<p>När lämningen har registrerats svarar tjänsten med statuskod <code>201</code> och lämningens GeoJSON som en JSON-kodad sträng. Svaret innehåller varken lämningens URI eller de fält som angavs i <code>properties</code>.</p>
+<p>När lämningen har registrerats svarar tjänsten med statuskod <code>201</code> och den registrerade lämningen som en GeoJSON <code>Feature</code>. I <code>properties</code> finns bland annat lämningens URI (<code>uri</code>) och identifierare (<code>lamning_id</code>):</p>
+
+<pre><code>{
+  "type": "Feature",
+  "properties": {
+    "title": "Stensättning vid åkerkant",
+    "description": "Rund stensättning, cirka 5 meter i diameter.",
+    "lamning_id": "ynB2enR",
+    "creator": "anvandarnamn",
+    "tags": ["stensättning", "grav"],
+    "uri": "https://fornpunkt.se/lamning/ynB2enR",
+    "observation_type": "falt"
+  },
+  "geometry": {
+    "type": "Point",
+    "coordinates": [18.29, 57.64]
+  }
+}</code></pre>
+
+<p>Observera att <code>observation_type</code> anges som <code>falt</code>, <code>fjarr</code> eller <code>maskin</code> i svaret, precis som i <a href="https://fornpunkt.se/data/fornpunkt-geojson-api/">GeoJSON-APIet</a>.</p>
 
 <h2>Registrera en annotering</h2>
 
@@ -535,7 +554,7 @@
     <tbody>
         <tr>
             <td><code>400</code></td>
-            <td>Ett obligatoriskt fält saknas eller har ett otillåtet värde. Svaret innehåller ett felmeddelande i klartext.</td>
+            <td>Anropet innehåller ogiltig JSON, eller så saknas ett obligatoriskt fält eller har ett otillåtet värde. Svaret innehåller ett felmeddelande i klartext.</td>
         </tr>
         <tr>
             <td><code>403</code></td>
