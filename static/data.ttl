@@ -232,7 +232,7 @@
 </table>
 </div>
 
-<p>JSON-LD är FornPunkts primära format, andra format tillgängligörs för att främja användning men innehåller inte nödvändigtvis samma mängd information. Exporten av generella annoteringar är uppdelad i sidor om 1000 poster. Ange en <code>page</code> parameter i URLen för att hämta fler än de första 1000, pagineringsinformation återfinns i svarets <code>Link</code> HTTP header. Övriga exporter innehåller alltid alla poster.</p>
+<p>JSON-LD är FornPunkts primära format, andra format tillgängligörs för att främja användning men innehåller inte nödvändigtvis samma mängd information. Exporter pagineras med 1000 poster per sida. Ange en <code>page</code> parameter i URLen för att hämta en specifik sida. När det finns fler sidor återfinns länkar till dem i svarets <code>Link</code> HTTP header.</p>
 
 <h2>Exempel</h2>
 
