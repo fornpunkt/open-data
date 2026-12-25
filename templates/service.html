@@ -8,15 +8,17 @@
 
 {{- define "content" -}}
 <div class="container-lg py-5">
-  <div class="float-end">
+  <div class="d-md-flex justify-content-between align-items-start mb-3 mb-md-0">
+  <h1>{{ .title }}</h1>
+  <div class="flex-shrink-0 ms-md-3">
     {{- if .standard -}}
-      <a class="btn btn-primary btn-sm mt-2" href="{{ .standard }}">{{ .standard_title }}</a>
+      <a class="btn btn-primary btn-sm mt-2 me-1" href="{{ .standard }}">{{ .standard_title }}</a>
     {{- end -}}
     {{- if .media_type -}}
-      <a class="btn btn-primary btn-sm mt-2 ms-1" href="{{ .media_type }}">{{ .media_type_title }}</a>
+      <a class="btn btn-primary btn-sm mt-2" href="{{ .media_type }}">{{ .media_type_title }}</a>
     {{- end -}}
   </div>
-  <h1>{{ .title }}</h1>
+  </div>
   {{- safe_html .documentation_fulltext -}}
  
   {{- $related_services := query "related-services.rq" .distribution -}}
@@ -31,7 +33,7 @@
 </div>
 
 {{- if .download_url -}}
-  <div class="d-grid col-6 mx-auto">
+  <div class="d-grid col-10 col-md-6 mx-auto mb-5">
     <a class="btn btn-primary" href="{{ .download_url }}" download="datakatalog.ttl">Ladda ner</a>
   </div>
 {{- end -}}

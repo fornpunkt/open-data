@@ -173,6 +173,7 @@
     a cnt:ContentAsText ;
     cnt:chars """<p>Med Export tjänsten kan man exportera alla typer av data som förekommer i FornPunkt antingen på användarnivå (för ens egna användare) eller på "globalnivå". Alla exporter kräver åtkomstnycklar och för globala exporter behöver man rollen "exportör".</p>
 
+<div class="table-responsive">
 <table class="table table-striped">
     <thead>
         <tr>
@@ -221,6 +222,7 @@
         </tr>
     </tbody>
 </table>
+</div>
 
 <p>JSON-LD är FornPunkts primära format, andra format tillgängligörs för att främja användning men innehåller inte nödvändigtvis samma mängd information. Om du vill exportera mer än 5000 poster så behöver du ange en <code>page</code> parameter i URLen. Pagineringsinformation återfinns alltid i svarets <code>Link</code> HTTP header.</p>
 
