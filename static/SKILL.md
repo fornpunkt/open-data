@@ -34,8 +34,6 @@ JSON-LD är det primära och mest detaljrika formatet. Övriga format kan inneh�
 | KMR-lämningstyp | `https://fornpunkt.se/raa/typer/{typ}`, till exempel `kolningsanlaggning` |
 | Observationstyper | `https://fornpunkt.se/observationstyper` |
 
-Citera alltid URLer i skalet. Många innehåller `&` eller `#`, som annars tolkas av skalet.
-
 ## Åtkomstnycklar
 
 Export- och registrerings-API:erna kräver headern `Authorization: Token <access_token>`. Användaren hittar sina nycklar på <https://fornpunkt.se/installningar>. Nycklar med skrivrättigheter begärs via hej@fornpunkt.se.
