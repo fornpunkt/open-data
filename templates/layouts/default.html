@@ -19,6 +19,21 @@
 
   <link href="https://fornpunkt.se/static/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://fornpunkt.se/static/style.css">
+  <style>
+    /* Let long URLs and compound words wrap instead of widening the page. */
+    body { overflow-wrap: break-word; }
+    pre { white-space: pre-wrap; }
+
+    /* Show each row of the service table as a stacked block on small screens. */
+    @media (max-width: 767.98px) {
+      .table-stacked, .table-stacked tbody { display: block; }
+      .table-stacked thead { display: none; }
+      .table-stacked tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1px solid #dee2e6; }
+      .table-stacked td { border: 0; padding: .5rem; }
+      .table-stacked td:nth-child(n+3) { grid-column: 1 / -1; }
+      .table-stacked td:empty { display: none; }
+    }
+  </style>
 </head>
 <body class="d-flex flex-column h-100">
     {{- include "includes/navbar.html" . -}}
