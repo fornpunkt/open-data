@@ -99,54 +99,7 @@
     <li><a href="https://fornpunkt.se/raa/lamning/2bafe6b7-b1de-482f-906b-52c6efd98f1e.jsonld" target="_blank">https://fornpunkt.se/raa/lamning/2bafe6b7-b1de-482f-906b-52c6efd98f1e.jsonld</a></li>
     <li><a href="https://fornpunkt.se/tagg/fossil-akermark.jsonld" target="_blank">https://fornpunkt.se/tagg/fossil-akermark.jsonld</a></li>
     <li><a href="https://fornpunkt.se/raa/typer/kolningsanlaggning.jsonld" target="_blank">https://fornpunkt.se/raa/typer/kolningsanlaggning.jsonld</a></li>
-</ul>
-
-<h2>KMR-lämningstyper</h2>
-
-<p>Kulturmiljöregistrets lämningstyper representeras som <code>schema:DefinedTerm</code>. Egenskaper som saknar värde utelämnas.</p>
-
-<div class="table-responsive">
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Egenskap</th>
-            <th>Innehåll</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>schema:name</code></td>
-            <td>Lämningstypens namn.</td>
-        </tr>
-        <tr>
-            <td><code>schema:url</code></td>
-            <td>Länk till lämningstypen i FornPunkt.</td>
-        </tr>
-        <tr>
-            <td><code>schema:sameAs</code></td>
-            <td>Länk till Riksantikvarieämbetets definition av lämningstypen.</td>
-        </tr>
-        <tr>
-            <td><code>schema:description</code></td>
-            <td>Beskrivning av lämningstypen.</td>
-        </tr>
-        <tr>
-            <td><code>skos:note</code></td>
-            <td>Riksantikvarieämbetets kommentar till lämningstypen.</td>
-        </tr>
-        <tr>
-            <td><code>schema:additionalProperty</code></td>
-            <td>Riksantikvarieämbetets antikvariska bedömning, som en <code>schema:PropertyValue</code> med namnet "Skyddsbedömning".</td>
-        </tr>
-        <tr>
-            <td><code>schema:isRelatedTo</code></td>
-            <td>Länkar till relaterade taggar i FornPunkt.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
-
-<p>Alla lämningstyper kan hämtas på en gång genom <a href="https://fornpunkt.se/data/fornpunkt-export-api/">export-APIet</a>.</p>""" ;
+</ul>""" ;
   ] ;
   void:exampleResource <https://fornpunkt.se/lamning/PN2ooL9>, <https://fornpunkt.se/observationstyper>, <https://fornpunkt.se/tagg/stensattning>, <https://fornpunkt.se/raa/typer/kolningsanlaggning> ;
   void:feature <http://www.w3.org/ns/formats/JSON-LD>;
